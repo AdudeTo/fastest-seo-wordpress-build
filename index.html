@@ -4,18 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Vicho Vichev - How to build the fastest, most SEO-optimized WordPress website">
+    <meta name="description" content="Building the fastest, most SEO-optimized WordPress website from bare metal up. Live 4x100 Lighthouse benchmarks and open-source progress.">
     <meta name="author" content="Vicho Vichev">
-    <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
-    <title>Vicho Vichev - How to build the fastest, most SEO-optimized WordPress website</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <title>Vicho Vichev — Fastest SEO WordPress Build</title>
     <style>
         body {
             margin: 0;
             min-height: 100dvh;
-            padding: 2rem;
+            padding: clamp(1.25rem, 4vw, 2rem);
             box-sizing: border-box;
-            background-color: #FFF;
+            background: #FFF;
             color: #000;
             display: flex;
             justify-content: center;
@@ -25,59 +24,76 @@
         }
 
         .name {
-            font-size: 1.75rem;
+            font-size: clamp(1.15rem, 2.5vw, 1.75rem);
             font-weight: 500;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.65rem;
         }
 
         h1 {
-            font-size: 3.5rem;
-            line-height: 1.15;
-            margin: 0 auto 1.25rem;
+            font-size: clamp(1.85rem, 4.5vw, 3.5rem);
+            line-height: 1.18;
+            margin: 0 auto 1.1rem;
             max-width: 24ch;
         }
 
         .date {
             display: block;
-            font-size: 1.25rem;
+            font-size: clamp(0.95rem, 2vw, 1.25rem);
             color: #444;
-            margin-bottom: 2rem;
+            margin-bottom: clamp(1.5rem, 3vw, 2rem);
+        }
+
+        .pill-btn {
+            display: inline-block;
+            font-family: inherit;
+            font-weight: 600;
+            border-radius: 999px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
         }
 
         .test-btn {
-            display: inline-block;
-            padding: 0.75rem 1.75rem;
-            font-size: 1rem;
-            font-weight: 600;
+            padding: 0.7rem 1.65rem;
+            font-size: clamp(0.95rem, 1.5vw, 1rem);
             color: #FFF;
-            background-color: #000;
+            background: #000;
             border: 2px solid #000;
-            border-radius: 999px;
-            text-decoration: none;
-            transition: background-color 0.15s ease, color 0.15s ease;
         }
 
         .test-btn:hover,
         .test-btn:focus-visible {
-            background-color: #FFF;
+            background: #FFF;
             color: #000;
+        }
+
+        .sub-note {
+            display: block;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .sub-note a {
+            color: #000;
+            font-weight: 600;
+            text-underline-offset: 3px;
         }
 
         #hf-cookie-banner {
             position: fixed;
-            bottom: 1.5rem;
+            bottom: clamp(1rem, 2.5vw, 1.5rem);
             left: 50%;
             transform: translateX(-50%);
-            width: calc(100% - 2.5rem);
-            max-width: 640px;
-            padding: 1rem 1.35rem;
+            width: min(640px, calc(100% - 2rem));
+            padding: 1rem 1.25rem;
             box-sizing: border-box;
             z-index: 9999;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
-            background-color: rgba(255, 255, 255, 0.88);
+            background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(0, 0, 0, 0.1);
@@ -100,29 +116,24 @@
 
         .hf-cookie-btn {
             padding: 0.55rem 1.15rem;
-            font-family: inherit;
             font-size: 0.875rem;
-            font-weight: 600;
-            border-radius: 999px;
-            cursor: pointer;
             white-space: nowrap;
-            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
         }
 
         #hf-cookie-yes {
-            background-color: #000;
+            background: #000;
             color: #FFF;
             border: 1.5px solid #000;
         }
 
         #hf-cookie-yes:hover,
         #hf-cookie-yes:focus-visible {
-            background-color: #333;
+            background: #333;
             border-color: #333;
         }
 
         #hf-cookie-no {
-            background-color: transparent;
+            background: transparent;
             color: #333;
             border: 1.5px solid rgba(0, 0, 0, 0.25);
         }
@@ -134,43 +145,10 @@
         }
 
         @media (max-width: 600px) {
-            body {
-                padding: 1.25rem;
-            }
-
-            .name {
-                font-size: 1.15rem;
-                margin-bottom: 0.5rem;
-            }
-
-            h1 {
-                font-size: 1.85rem;
-                line-height: 1.25;
-                margin-bottom: 0.85rem;
-                max-width: 100%;
-            }
-
-            .date {
-                font-size: 0.95rem;
-                margin-bottom: 1.5rem;
-            }
-
-            .test-btn {
-                padding: 0.65rem 1.4rem;
-                font-size: 0.95rem;
-            }
-
             #hf-cookie-banner {
-                bottom: 1rem;
-                width: calc(100% - 2rem);
                 flex-direction: column;
                 align-items: stretch;
                 text-align: center;
-                padding: 1rem;
-            }
-
-            .hf-cookie-actions {
-                justify-content: center;
             }
 
             .hf-cookie-btn {
@@ -178,9 +156,28 @@
             }
         }
     </style>
+</head>
+
+<body>
+    <main>
+        <div class="name">Vicho Vichev</div>
+        <h1>How to build the fastest, most SEO-optimized WordPress website</h1>
+        <span class="date">Day 1 &bull; 30.11.2026</span>
+        <a class="pill-btn test-btn" data-action="test_pagespeed"
+            href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fvichev.art%2F&form_factor=mobile"
+            title="Run live Google PageSpeed Insights test">Test my PageSpeed &rarr;</a>
+        <span class="sub-note">
+            Check back tomorrow for Phase 2 &bull;
+            <a data-action="view_github" href="https://github.com/AdudeTo/fastest-seo-wordpress-build">Follow the code on GitHub &rarr;</a>
+        </span>
+    </main>
+
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
+
+        const CONSENT_KEY = 'hf_cookie_consent';
+        let consent = localStorage.getItem(CONSENT_KEY);
 
         function loadGA4() {
             if (window.ga4Loaded) return;
@@ -195,26 +192,9 @@
             gtag('config', 'G-5BX4L68QRC');
         }
 
-        if (localStorage.getItem('hf_cookie_consent') === 'accepted') {
-            loadGA4();
-        }
-    </script>
-</head>
+        if (consent === 'accepted') loadGA4();
 
-<body>
-    <main>
-        <div class="name">Vicho Vichev</div>
-        <h1>How to build the fastest, most SEO-optimized WordPress website</h1>
-        <span class="date">Day 1 &bull; 30.11.2026</span>
-        <a class="test-btn" data-action="test_pagespeed"
-            href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fvichev.art%2F&form_factor=mobile"
-            rel="noopener noreferrer" title="Run live Google PageSpeed Insights test">Test my PageSpeed
-            &rarr;</a>
-    </main>
-    <script>
-        function initCookieBanner() {
-            if (localStorage.getItem('hf_cookie_consent')) return;
-
+        if (!consent) {
             const banner = document.createElement('div');
             banner.id = 'hf-cookie-banner';
             banner.setAttribute('role', 'region');
@@ -222,57 +202,40 @@
             banner.innerHTML = `
                 <span class="hf-cookie-text">We use analytics cookies to measure performance. Accept?</span>
                 <div class="hf-cookie-actions">
-                    <button type="button" class="hf-cookie-btn" id="hf-cookie-yes">Accept</button>
-                    <button type="button" class="hf-cookie-btn" id="hf-cookie-no">Decline</button>
+                    <button type="button" class="pill-btn hf-cookie-btn" id="hf-cookie-yes">Accept</button>
+                    <button type="button" class="pill-btn hf-cookie-btn" id="hf-cookie-no">Decline</button>
                 </div>
             `;
-
             document.body.appendChild(banner);
 
-            document.getElementById('hf-cookie-yes').onclick = function () {
-                localStorage.setItem('hf_cookie_consent', 'accepted');
+            document.getElementById('hf-cookie-yes').onclick = () => {
+                consent = 'accepted';
+                localStorage.setItem(CONSENT_KEY, consent);
                 banner.remove();
                 loadGA4();
             };
 
-            document.getElementById('hf-cookie-no').onclick = function () {
-                localStorage.setItem('hf_cookie_consent', 'rejected');
+            document.getElementById('hf-cookie-no').onclick = () => {
+                consent = 'rejected';
+                localStorage.setItem(CONSENT_KEY, consent);
                 banner.remove();
             };
         }
 
-        function initGA4Buttons() {
-            const actionButtons = document.querySelectorAll('a[data-action]:not([data-action="none"])');
+        document.querySelectorAll('a[data-action]:not([data-action="none"])').forEach((btn, index) => {
+            btn.addEventListener('click', function () {
+                if (consent !== 'accepted' || typeof gtag !== 'function') return;
 
-            actionButtons.forEach((btn, index) => {
-                btn.addEventListener('click', function () {
-                    if (localStorage.getItem('hf_cookie_consent') !== 'accepted') return;
-
-                    const actionName = this.getAttribute('data-action');
-                    const payload = {
-                        button_id: index,
-                        button_text: this.textContent.trim(),
-                        destination: this.getAttribute('href') || '',
-                        page_title: document.title,
-                        page_location: window.location.href
-                    };
-
-                    if (typeof gtag === 'function') {
-                        gtag('event', actionName, payload);
-                    }
+                gtag('event', this.dataset.action, {
+                    button_id: index,
+                    button_text: this.textContent.trim(),
+                    destination: this.href,
+                    page_title: document.title,
+                    page_location: window.location.href,
+                    transport_type: 'beacon'
                 });
             });
-        }
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', () => {
-                initCookieBanner();
-                initGA4Buttons();
-            });
-        } else {
-            initCookieBanner();
-            initGA4Buttons();
-        }
+        });
     </script>
 </body>
 
