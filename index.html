@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vicho Vichev - How to build the fastest, most SEO-optimized WordPress website">
+    <meta name="author" content="Vicho Vichev">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <title>Vicho Vichev - How to build the fastest, most SEO-optimized WordPress website</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100dvh;
+            padding: 2rem;
+            box-sizing: border-box;
+            background-color: #FFF;
+            color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            text-align: center;
+        }
+
+        .name {
+            font-size: 1.75rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.15;
+            margin: 0 auto 1.25rem;
+            max-width: 24ch;
+        }
+
+        .date {
+            display: block;
+            font-size: 1.25rem;
+            color: #444;
+            margin-bottom: 2rem;
+        }
+
+        .test-btn {
+            display: inline-block;
+            padding: 0.75rem 1.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #FFF;
+            background-color: #000;
+            border: 2px solid #000;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .test-btn:hover,
+        .test-btn:focus-visible {
+            background-color: #FFF;
+            color: #000;
+        }
+
+        #hf-cookie-banner {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 2.5rem);
+            max-width: 640px;
+            padding: 1rem 1.35rem;
+            box-sizing: border-box;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            background-color: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 16px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);
+            font-size: 0.95rem;
+            text-align: left;
+        }
+
+        .hf-cookie-text {
+            color: #111;
+            line-height: 1.4;
+        }
+
+        .hf-cookie-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .hf-cookie-btn {
+            padding: 0.55rem 1.15rem;
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border-radius: 999px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        #hf-cookie-yes {
+            background-color: #000;
+            color: #FFF;
+            border: 1.5px solid #000;
+        }
+
+        #hf-cookie-yes:hover,
+        #hf-cookie-yes:focus-visible {
+            background-color: #333;
+            border-color: #333;
+        }
+
+        #hf-cookie-no {
+            background-color: transparent;
+            color: #333;
+            border: 1.5px solid rgba(0, 0, 0, 0.25);
+        }
+
+        #hf-cookie-no:hover,
+        #hf-cookie-no:focus-visible {
+            border-color: #000;
+            color: #000;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 1.25rem;
+            }
+
+            .name {
+                font-size: 1.15rem;
+                margin-bottom: 0.5rem;
+            }
+
+            h1 {
+                font-size: 1.85rem;
+                line-height: 1.25;
+                margin-bottom: 0.85rem;
+                max-width: 100%;
+            }
+
+            .date {
+                font-size: 0.95rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .test-btn {
+                padding: 0.65rem 1.4rem;
+                font-size: 0.95rem;
+            }
+
+            #hf-cookie-banner {
+                bottom: 1rem;
+                width: calc(100% - 2rem);
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+                padding: 1rem;
+            }
+
+            .hf-cookie-actions {
+                justify-content: center;
+            }
+
+            .hf-cookie-btn {
+                flex: 1;
+            }
+        }
+    </style>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+
+        function loadGA4() {
+            if (window.ga4Loaded) return;
+            window.ga4Loaded = true;
+
+            const s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=G-5BX4L68QRC';
+            document.head.appendChild(s);
+
+            gtag('js', new Date());
+            gtag('config', 'G-5BX4L68QRC');
+        }
+
+        if (localStorage.getItem('hf_cookie_consent') === 'accepted') {
+            loadGA4();
+        }
+    </script>
+</head>
+
+<body>
+    <main>
+        <div class="name">Vicho Vichev</div>
+        <h1>How to build the fastest, most SEO-optimized WordPress website</h1>
+        <span class="date">Day 1 &bull; 30.11.2026</span>
+        <a class="test-btn" data-action="test_pagespeed"
+            href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fvichev.art%2F&form_factor=mobile"
+            rel="noopener noreferrer" title="Run live Google PageSpeed Insights test">Test my PageSpeed
+            &rarr;</a>
+    </main>
+    <script>
+        function initCookieBanner() {
+            if (localStorage.getItem('hf_cookie_consent')) return;
+
+            const banner = document.createElement('div');
+            banner.id = 'hf-cookie-banner';
+            banner.setAttribute('role', 'region');
+            banner.setAttribute('aria-label', 'Cookie consent');
+            banner.innerHTML = `
+                <span class="hf-cookie-text">We use analytics cookies to measure performance. Accept?</span>
+                <div class="hf-cookie-actions">
+                    <button type="button" class="hf-cookie-btn" id="hf-cookie-yes">Accept</button>
+                    <button type="button" class="hf-cookie-btn" id="hf-cookie-no">Decline</button>
+                </div>
+            `;
+
+            document.body.appendChild(banner);
+
+            document.getElementById('hf-cookie-yes').onclick = function () {
+                localStorage.setItem('hf_cookie_consent', 'accepted');
+                banner.remove();
+                loadGA4();
+            };
+
+            document.getElementById('hf-cookie-no').onclick = function () {
+                localStorage.setItem('hf_cookie_consent', 'rejected');
+                banner.remove();
+            };
+        }
+
+        function initGA4Buttons() {
+            const actionButtons = document.querySelectorAll('a[data-action]:not([data-action="none"])');
+
+            actionButtons.forEach((btn, index) => {
+                btn.addEventListener('click', function () {
+                    if (localStorage.getItem('hf_cookie_consent') !== 'accepted') return;
+
+                    const actionName = this.getAttribute('data-action');
+                    const payload = {
+                        button_id: index,
+                        button_text: this.textContent.trim(),
+                        destination: this.getAttribute('href') || '',
+                        page_title: document.title,
+                        page_location: window.location.href
+                    };
+
+                    if (typeof gtag === 'function') {
+                        gtag('event', actionName, payload);
+                    }
+                });
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                initCookieBanner();
+                initGA4Buttons();
+            });
+        } else {
+            initCookieBanner();
+            initGA4Buttons();
+        }
+    </script>
+</body>
+
+</html>
